@@ -160,7 +160,7 @@ cp -r chinese-natural-reply/skills/chinese-natural-reply ~/.codex/skills/
 
 ### 推荐同时写进 AGENTS.md
 
-只装 skill，聊到后面几轮 GPT 偶尔会退回去解释自己刚才为什么那样说；在 GPT-6.2 上，加上 AGENTS.md 还能把随口问的概念题稳稳按住，不乱花几分钟画交互网页。跑下面这条命令把 5 条核心规则写进全局 `~/.codex/AGENTS.md`：
+只装 skill，聊到后面几轮 GPT 偶尔会退回去解释自己刚才为什么那样说；在 GPT-6.2 上，加上 AGENTS.md 还能把随口问的概念题稳稳按住，不乱花几分钟画交互网页。跑下面这条命令把 6 条核心规则写进全局 `~/.codex/AGENTS.md`：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/molang163/chinese-natural-reply/main/skills/chinese-natural-reply/scripts/agents_md.py | python3 -
@@ -168,6 +168,7 @@ curl -fsSL https://raw.githubusercontent.com/molang163/chinese-natural-reply/mai
 
 - 两段 4 轮对话各跑 5 遍（GPT-6.1-Sol），后 3 轮里“解释自己”：只装 skill，30 轮里有 3 轮；加上 AGENTS.md，0 轮。
 - **v1.0.3 更新**：第一条改成明确区分“正式回复”和“中途进度消息”，修掉了 GPT-6.2（尤其是 `low` 档）偶尔在进度消息里提前把答案说一遍、正式回复又说一遍的问题（改后 4 道题复测 5 次，覆盖 Sol `low`/`max` 和 Astra `low`，全部把答案留到了正式回复）。以前装过的重跑上面那条命令就会自动更新。
+- **v1.0.4 更新**：在 `AGENTS.md` 开头补了排除说明，代理之间的内部消息、自动化任务和纯 JSON/固定格式输出不再套聊天规则也不读 skill；同时在 `AGENTS.md` 和 `SKILL.md` 各补了一句，遇到明显荒诞冷笑话顺着接梗回一句，别一本正经上科普课（12 月 5 日在 GPT-6.2 Astra `low` 真实多技能环境实测：4 组代理/机器输出误读 `2→0`，冷笑话两轮复测字数减半并去掉安全说教，真实用电安全题照常严肃回答，正常排错和群聊口吻不变）。以前装过的重跑上面那条命令就会自动更新。
 - 规则写在 `~/.codex/AGENTS.md` 的两行标记之间，你原来写的内容不动。想撤掉，把命令最后的 `python3 -` 换成 `python3 - --remove`。
 
 10 月在 Codex CLI `0.162` 测了 GPT-6.1-Sol 和 GPT-6-Astra，11 月在 Codex CLI `0.169.0` 测了 GPT-6.2 Sol 和 Astra，其他工具没试过。
