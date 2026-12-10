@@ -4,6 +4,8 @@
 
 A Codex (GPT) skill for Chinese conversations: answer first, talk plainly, and drop the defensive hedging, officialese and canned comfort.
 
+想直接用可以跳去[安装](#安装)，把一句话发给 Codex 就能装好。
+
 ## 它管什么
 
 规则来自作者两个月里和 GPT 的真实对话。作者把 GPT 中文回复里的说法逐条过了一遍，找出其中最让作者讨厌的部分，就是下面这些：
@@ -130,7 +132,13 @@ A Codex (GPT) skill for Chinese conversations: answer first, talk plainly, and d
 
 ## 安装
 
-装成 Codex 插件：
+主要给 Codex（GPT）用。最简单的装法，直接把下面这句话发给 Codex，它会按说明把 skill 和全局 `AGENTS.md` 一步装好：
+
+```text
+帮我按说明安装这个 skill，并把核心规则写进全局 AGENTS.md：https://github.com/molang163/chinese-natural-reply
+```
+
+自己动手装的话，装成 Codex 插件：
 
 ```bash
 codex plugin marketplace add molang163/chinese-natural-reply
