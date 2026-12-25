@@ -1,0 +1,29 @@
+2026-12-23 21:00:11 INFO  job=thumb queue=3 rss=118MB ok
+2026-12-23 21:04:11 INFO  job=thumb queue=3 rss=122MB ok
+2026-12-23 21:08:11 INFO  job=thumb queue=3 rss=126MB ok
+2026-12-23 21:12:11 INFO  job=thumb queue=3 rss=130MB ok
+2026-12-23 21:16:11 INFO  job=thumb queue=3 rss=134MB ok
+2026-12-23 21:20:11 INFO  job=thumb queue=3 rss=138MB ok
+2026-12-23 21:24:11 INFO  job=thumb queue=3 rss=142MB ok
+2026-12-23 21:28:11 INFO  job=thumb queue=3 rss=146MB ok
+2026-12-23 21:32:11 INFO  job=thumb queue=3 rss=150MB ok
+2026-12-23 21:36:11 INFO  job=thumb queue=3 rss=154MB ok
+2026-12-23 21:40:11 INFO  job=thumb queue=3 rss=158MB ok
+2026-12-23 21:44:11 INFO  job=thumb queue=3 rss=162MB ok
+2026-12-23 21:48:11 INFO  job=thumb queue=3 rss=166MB ok
+2026-12-23 21:52:11 INFO  job=thumb queue=3 rss=170MB ok
+2026-12-23 21:56:11 INFO  job=thumb queue=3 rss=174MB ok
+2026-12-23 22:00:40 WARN  job=thumb queue=9 rss=188MB slow
+2026-12-23 22:02:40 WARN  job=thumb queue=17 rss=201MB slow
+2026-12-23 22:04:40 WARN  job=thumb queue=26 rss=214MB slow
+2026-12-23 22:06:40 WARN  job=thumb queue=41 rss=226MB slow
+2026-12-23 22:08:40 WARN  job=thumb queue=58 rss=237MB slow
+2026-12-23 22:10:40 WARN  job=thumb queue=73 rss=245MB slow
+2026-12-23 22:12:40 WARN  job=thumb queue=90 rss=251MB slow
+2026-12-23 22:14:40 WARN  job=thumb queue=104 rss=255MB slow
+2026-12-23 22:15:02 INFO  job=thumb input=IMG_8831.tif size=412MB decode start
+2026-12-23 22:15:09 systemd[1]: photo-worker.service: A process of this unit has been killed by the OOM killer.
+2026-12-23 22:15:09 systemd[1]: photo-worker.service: Main process exited, code=killed, status=9/KILL
+2026-12-23 22:15:14 systemd[1]: photo-worker.service: Scheduled restart job, restart counter is at 1.
+2026-12-23 22:15:15 INFO  worker started
+2026-12-23 22:16:15 INFO  job=thumb queue=101 rss=96MB ok

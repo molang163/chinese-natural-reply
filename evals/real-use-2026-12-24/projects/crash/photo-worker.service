@@ -1,0 +1,7 @@
+[Unit]
+Description=photo worker
+
+[Service]
+ExecStart=/usr/bin/python3 worker.py
+MemoryMax=256M
+Restart=on-failure

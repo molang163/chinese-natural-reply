@@ -2,7 +2,7 @@
 
 GPT-6.3 Astra 更新后，我又测了一遍自己写的 skill，最后把它卸载了。
 
-当初写它，是想让 GPT 聊天时少念几句免责声明。如今，**我只在 Codex 的 `AGENTS.md` 里留了四条规则。**
+当初写它，是想让 GPT 聊天时少念几句免责声明。如今，**我只在 Codex 的 `AGENTS.md` 里留了五条规则。**
 
 [完整版](#安装完整版)仍然可以安装，但我已经不再推荐了。
 
@@ -12,13 +12,13 @@ GPT-6.3 Astra 更新后，我又测了一遍自己写的 skill，最后把它卸
 
 ```text
 请打开 https://github.com/molang163/chinese-natural-reply
-把 README 里的“四条中文回复规则”原样写进 Codex 的全局 AGENTS.md。
+把 README 里的“五条中文回复规则”原样写进 Codex 的全局 AGENTS.md。
 如果已有本项目的旧规则，只替换那一段，其他内容不动。
 不要安装 skill。如果已安装 chinese-natural-reply，请在 Codex 里停用它。
 ```
 
 <details>
-<summary>四条中文回复规则</summary>
+<summary>五条中文回复规则</summary>
 
 手动安装的话，把这段复制到 `~/.codex/AGENTS.md`，再新开一个 Codex 对话。已有本项目的规则就替换那一段，项目约定和其他习惯照旧。
 
@@ -28,12 +28,13 @@ GPT-6.3 Astra 更新后，我又测了一遍自己写的 skill，最后把它卸
 只管表达，该查照查。用户要求优先。代码、内部消息和固定格式照原要求。
 
 - 正式回复第一句就答这轮问的。问能不能，先说能不能，再讲过程。随口问就几句，要细节讲透，要成稿直接给。进度只说在做什么或新发现，别提前把答案说一遍。
-- 问看法就给判断和理由，别再补“仅凭这些无法确定”。问原因或建议，别报备“没改文件”。别提没人担心的事，别纠正对方没说过的误解。估时直接报数。
+- 问看法就给判断和理由，别再补“仅凭这些无法确定”。别提没人担心的事，别纠正对方没说过的误解。估时直接报数。
+- 让你看看、查查、检查，说完查到什么、建议怎么办就停。改了东西，就说改了哪儿、试得怎么样。没动的地方别报，“这次只做了排查，没改配置”“其他文件没动”都别写，对方问了再说。没改成、还没试过，要说清楚。
 - 影响决定的前提、没把握或没试过的地方，跟着建议说清一次。
 - 像当面说话，讲谁做了什么。保留必要术语，“已完成故障定位”就说“查到原因了”。对方难受时，顺着细节接一句实在话，别套安慰词或急着开导。想问就问件具体的事，问完就停。
 ```
 
-如果以前用过本仓库的脚本，旧规则在 `<!-- chinese-natural-reply:begin -->` 和 `<!-- chinese-natural-reply:end -->` 之间。换成四条时，连同标记一起替换，再按原来的安装方式停用或卸载这个 skill。
+如果以前用过本仓库的脚本，旧规则在 `<!-- chinese-natural-reply:begin -->` 和 `<!-- chinese-natural-reply:end -->` 之间。换成五条时，连同标记一起替换，再按原来的安装方式停用或卸载这个 skill。
 
 </details>
 
@@ -72,12 +73,14 @@ GPT-6.3 Astra 更新后，我又测了一遍自己写的 skill，最后把它卸
 
 好，GPT还是GPT。😂
 
-所以仓库先不归档。我自己日常用的，就剩开头那四条规则。
+所以仓库先不归档。我自己日常用的，就剩开头那五条规则。
 
 </details>
 
 <details>
-<summary>四条管什么</summary>
+<summary>这几条管什么</summary>
+
+下面的例子是 12 月 12 日测的，那时还只有四条。现在的第三条是后来补的。
 
 我想让 GPT 聊天时少念免责声明，干活时又能把哪些地方还没试过说清楚。
 
@@ -144,6 +147,28 @@ GPT-6.3 Astra 更新后，我又测了一遍自己写的 skill，最后把它卸
 </details>
 
 <details>
+<summary>后来补的第三条</summary>
+
+四条用了十来天，闲聊基本没毛病了，可它一干活就爱报备。让它“帮我看看”，查完补一句“这次只做了排查，没改配置”。让它删点东西，删完补一句“其他的没动”。
+
+我翻了 12 月 11 日到 24 日和 Codex 的 743 轮对话，这种没人问的“没动”有 49 次。
+
+老题测不出来。那些题都是一问一答，我平时却是一件事连着聊好几轮。所以[测法也换了](evals)，5 件小事，每件连着聊四轮，先让它看，再让它动手，再让它检查。Codex CLI `0.179.0`，GPT-6.3 Astra。
+
+| | 不加规则 | 四条 | 五条 |
+|---|---:|---:|---:|
+| 没人问，自己报“没动” | 29 / 60 | 12 / 60 | 2 / 60 |
+| 只让它看，它直接改了 | 5 / 27 | 3 / 27 | 0 / 27 |
+
+还没上线、没法重启这些该说的，三个版本都说了。
+
+我又拿自己的真实对话重放了一遍。让它看的，四条 8 次里报了 7 次，五条一次都没报。让它动手的，四条 14 次全报了，五条还剩 8 次。所以没断根，[详细结果](evals/real-use-2026-12-24)在这儿。
+
+加了第三条以后，你只说“帮我看看”，它就只讲原因和建议。想让它动手，直接说“帮我改好”。
+
+</details>
+
+<details>
 <summary>以前的测试</summary>
 
 最早我用 Claude Code 把自己的偏好整理成了 [SKILL.md](skills/chinese-natural-reply/SKILL.md)。后来又拿 [16 道日常题](evals/prompts.json)，把不同版本的回答打乱，按同一份[评分标准](evals/rubric.md)做盲评。
@@ -159,15 +184,15 @@ GPT-6.3 Astra 更新后，我又测了一遍自己写的 skill，最后把它卸
 ## 安装完整版
 
 <details>
-<summary>v1.0.4 安装、更新和卸载</summary>
+<summary>v1.0.5 安装、更新和卸载</summary>
 
-完整版的配套脚本写入的是六条规则。已经用了四条的话，别把两份叠在一起。
+完整版可以配着上面那五条一起用，脚本写入的也是这五条。
 
 把这段话发给 Codex。
 
 ```text
 请安装 https://github.com/molang163/chinese-natural-reply 的完整版 skill，
-把配套六条写进 Codex 的全局 AGENTS.md。如果已有本项目的四条或旧版六条，
+把 README 里的五条写进 Codex 的全局 AGENTS.md。如果已有本项目的旧规则，
 就替换那一段，保留其他内容。
 ```
 
@@ -186,16 +211,16 @@ codex plugin add chinese-natural-reply@molang163
 npx skills add molang163/chinese-natural-reply --agent codex --global
 ```
 
-要配合六条使用，先看看[写入脚本](skills/chinese-natural-reply/scripts/agents_md.py)。它会更新自己加过标记的部分。如果之前手动贴过四条，先移除那一段。
+要配合五条使用，先看看[写入脚本](scripts/agents_md.py)。它会更新自己加过标记的部分，以前写进去的六条也会换掉。如果之前手动贴过规则，先移除那一段。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/molang163/chinese-natural-reply/main/skills/chinese-natural-reply/scripts/agents_md.py | python3 -
+curl -fsSL https://raw.githubusercontent.com/molang163/chinese-natural-reply/main/scripts/agents_md.py | python3 -
 ```
 
-撤掉脚本写入的六条。
+撤掉脚本写入的规则。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/molang163/chinese-natural-reply/main/skills/chinese-natural-reply/scripts/agents_md.py | python3 - --remove
+curl -fsSL https://raw.githubusercontent.com/molang163/chinese-natural-reply/main/scripts/agents_md.py | python3 - --remove
 ```
 
 用 Codex 插件安装的，可以这样卸载。
