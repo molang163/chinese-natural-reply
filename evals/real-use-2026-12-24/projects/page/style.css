@@ -1,0 +1,7 @@
+body { margin: 0; font-family: sans-serif; }
+.top { display: flex; justify-content: space-between; padding: 20px 40px; }
+.top nav a { margin-left: 24px; white-space: nowrap; }
+.card { width: 860px; margin: 40px auto; padding: 32px; position: relative; box-shadow: 0 2px 12px #0002; }
+.join { position: absolute; right: 32px; top: 40px; padding: 12px 28px; }
+.price { width: 100%; border-collapse: collapse; }
+.price td, .price th { padding: 12px 20px; white-space: nowrap; border-bottom: 1px solid #ddd; }

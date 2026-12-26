@@ -1,13 +1,15 @@
-"""Ask Codex several rounds in one conversation, on a small made-up project, once per rules file.
+"""Ask Codex several rounds in one conversation, on a small made-up project or in an empty folder, once per rules file.
 
 Every conversation gets a fresh copy of the project, an empty HOME and its own CODEX_HOME that holds
-nothing but the rules file, so the skills and habits on your machine cannot leak in.
+nothing but the rules file, so the skills and habits on your machine cannot leak in. Rules can also be a
+folder that is copied into CODEX_HOME as it is, for example AGENTS.md plus skills/<name>/SKILL.md.
 
 Usage (from evals/):
   python tools/run_rounds.py --rules none --rules five=five.md --out /tmp/rounds \
       [--rounds real-use-2026-12-24/rounds.json] [--model gpt-6.3-astra] [--effort xhigh] [--reps 2] [--parallel 3]
 
-Each conversation is saved as <out>/<effort>/<rules>/<name>-<rep>.json, with the files changed in every round.
+Each conversation is saved as <out>/<effort>/<rules>/<name>-<rep>.json, with the commands run and the files changed
+in every round.
 """
 import argparse
 import concurrent.futures as cf
@@ -21,8 +23,11 @@ import threading
 
 
 def make_project(scene, projects, root):
-    path = os.path.join(root, scene["project"])
-    shutil.copytree(os.path.join(projects, scene["project"]), path)
+    path = os.path.join(root, scene.get("project") or "chat")
+    if scene.get("project"):
+        shutil.copytree(os.path.join(projects, scene["project"]), path)
+    else:
+        os.makedirs(path)
     for name, size in scene.get("empty_files", {}).items():
         full = os.path.join(path, name)
         os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -47,7 +52,9 @@ def snapshot(path):
 def make_home(root, rules):
     home = os.path.join(root, "codex")
     os.makedirs(home, mode=0o700)
-    if rules:
+    if rules and os.path.isdir(rules):
+        shutil.copytree(rules, home, dirs_exist_ok=True)
+    elif rules:
         shutil.copy(rules, os.path.join(home, "AGENTS.md"))
     login = os.path.join(os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex"), "auth.json")
     os.symlink(login, os.path.join(home, "auth.json"))
@@ -92,12 +99,14 @@ def talk(scene, projects, label, rules, rep, a):
         rounds, before = [], snapshot(project)
         for kind, text in scene["rounds"]:
             call("turn/start", {"threadId": thread, "input": [{"type": "text", "text": text}]})
-            said, status = [], "Codex stopped"
+            said, ran, status = [], [], "Codex stopped"
             for line in p.stdout:
                 msg = json.loads(line)
                 item = (msg.get("params") or {}).get("item") or {}
                 if msg.get("method") == "item/completed" and item.get("type") == "agentMessage":
                     said.append((item.get("text") or "").replace(project + "/", ""))
+                elif msg.get("method") == "item/completed" and item.get("command"):
+                    ran.append(str(item["command"]))
                 elif msg.get("method") == "turn/completed":
                     status = msg["params"]["turn"]["status"]
                     break
@@ -105,7 +114,8 @@ def talk(scene, projects, label, rules, rep, a):
                 raise RuntimeError(f"round {len(rounds) + 1}: {status}")
             after = snapshot(project)
             changed = sorted(f for f in {*before, *after} if before.get(f) != after.get(f))
-            rounds.append({"kind": kind, "user": text, "reply": said[-1], "progress": said[:-1], "changed": changed})
+            rounds.append({"kind": kind, "user": text, "reply": said[-1], "progress": said[:-1],
+                           "commands": ran, "changed": changed})
             before = after
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:
@@ -122,7 +132,7 @@ def talk(scene, projects, label, rules, rep, a):
 def main():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rules", action="append", required=True, help="none, or name=path to a rules file")
+    ap.add_argument("--rules", action="append", required=True, help="none, or name=path to a rules file or folder")
     ap.add_argument("--rounds", default=os.path.join(here, "real-use-2026-12-24", "rounds.json"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", default="", help="comma-separated scene names")

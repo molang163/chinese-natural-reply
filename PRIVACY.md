@@ -1,6 +1,6 @@
 # 隐私说明
 
-中文自然回应（chinese-natural-reply）是一份写给 AI 的说话规则，主要就是一个 `SKILL.md` 文件。
+中文自然回应（chinese-natural-reply）是写给 AI 的说话规则，就是几段文字，写进 `AGENTS.md` 或者当 skill 装都行。
 
 - 它不收集、不保存、不上传任何数据。
 - 规则本身只是文字，不联网，也不会自己运行程序。
